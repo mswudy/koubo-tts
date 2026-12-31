@@ -60,7 +60,7 @@ if (fs.existsSync(dataDir)) fs.rmSync(dataDir, { recursive: true, force: true })
 console.log('完成：' + OUT);
 
 if (process.argv.includes('--zip')) {
-  const zip = path.join(ROOT, 'release', `口播配音-${pkg.version}-win64.zip`);
+  const zip = path.join(ROOT, 'release', `koubo-tts-${pkg.version}-win64.zip`);
   fs.rmSync(zip, { force: true });
   const ps = `Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::CreateFromDirectory('${OUT}', '${zip}', [System.IO.Compression.CompressionLevel]::Optimal, $true)`;
   execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', ps], { stdio: 'inherit' });

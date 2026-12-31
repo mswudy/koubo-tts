@@ -29,7 +29,7 @@
 
 ### 方式一：下载发行包（Windows，推荐）
 
-1. 到 [Releases](https://github.com/mswudy/koubo-tts/releases) 下载 `口播配音-<版本>-win64.zip` 并**完整解压**
+1. 到 [Releases](https://github.com/mswudy/koubo-tts/releases) 下载 `koubo-tts-<版本>-win64.zip` 并**完整解压**
 2. 双击文件夹里的 **`口播配音.vbs`**（也可以先运行 `创建桌面快捷方式.cmd`，之后双击桌面图标）
    - 启动器会在后台起本地服务，并用 Chrome / Edge 的「应用窗口」打开界面（无地址栏、无标签页）
    - 发行包自带 Node 运行时，机器上不需要安装任何东西
