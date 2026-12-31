@@ -1,0 +1,72 @@
+{
+  "name": "koubo-tts",
+  "version": "1.0.2",
+  "description": "口播配音 — 本地文字转语音工作台：声音克隆、多语言配音、字幕导出（MiniMax API）",
+  "main": "electron/main.js",
+  "author": "mswudy",
+  "license": "MIT",
+  "private": true,
+  "keywords": [
+    "tts",
+    "text-to-speech",
+    "voice-cloning",
+    "minimax",
+    "subtitles",
+    "electron"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mswudy/koubo-tts.git"
+  },
+  "homepage": "https://github.com/mswudy/koubo-tts#readme",
+  "bugs": {
+    "url": "https://github.com/mswudy/koubo-tts/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node server/dev.js",
+    "start": "node server/run.js",
+    "electron": "electron .",
+    "dist": "electron-builder --win --dir --config.win.signAndEditExecutable=false",
+    "build:portable": "node scripts/build-portable.js --zip",
+    "verify": "node scripts/verify-build.js"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "playwright-core": "^1.65.2"
+  },
+  "build": {
+    "appId": "com.koubo.tts",
+    "productName": "口播配音",
+    "asar": false,
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "server/**/*",
+      "web/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "koubo-tts-${version}.exe"
+    }
+  }
+}
